@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>小領袖 · 直資私小面試與中英數普常練習 App</title>
+  <meta name="description" content="小領袖：專為香港直資私小升小一設計的互動練習網頁版，包含 12 間直資私小 AI 模擬面試、看圖講故事、找不同、形容圖片、中英數普常五科易中高練習及家長進度報告。" />
+  <meta name="theme-color" content="#dff3ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小領袖" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="返回小領袖首頁">
+        <img class="brand-avatar" id="header-avatar" src="./assets/penguin_mascot.webp" alt="小領袖吉祥物頭像" />
+        <div>
+          <div class="brand-title">小領袖 <span class="vip-pill">升小全科</span></div>
+          <div class="brand-sub" id="brand-sub-text">小領袖學員 · K3 升小一</div>
+        </div>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="stat-chip" id="coin-chip-btn" title="打開領袖獎勵小屋">
+          <span>🪙</span><span id="stat-coins">27</span>
+        </button>
+        <div class="stat-chip stars" title="累積獲得星星">
+          <span>⭐</span><span id="stat-stars">12</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="語言切換">
+          <button type="button" class="lang-opt active" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="sound-toggle" aria-label="關閉音效">🔊</button>
+      </div>
+    </header>
+
+    <!-- Body: Sidebar (Desktop/Tablet) + Main Stage -->
+    <div class="app-body">
+      <aside class="side-nav" aria-label="主導覽列">
+        <button type="button" class="nav-item active" data-nav="home"><span class="nav-emoji">🏠</span><span>首頁大廳</span></button>
+        <button type="button" class="nav-item" data-nav="interview"><span class="nav-emoji">🎙️</span><span>AI 模擬面試</span></button>
+        <button type="button" class="nav-item" data-nav="story"><span class="nav-emoji">🎨</span><span>看圖講故事</span></button>
+        <button type="button" class="nav-item" data-nav="subjects"><span class="nav-emoji">📚</span><span>五科練習</span></button>
+        <button type="button" class="nav-item" data-nav="report"><span class="nav-emoji">📊</span><span>家長報告</span></button>
+
+        <div class="side-mascot-card">
+          <img id="sidebar-avatar" src="./assets/penguin_mascot.webp" alt="小領袖吉祥物" />
+          <div class="side-mascot-title" id="side-mascot-title">🎓 小領袖學員</div>
+          <div class="side-mascot-sub">每日 10 分鐘，自信成為升小領袖！</div>
+        </div>
+      </aside>
+
+      <main class="main-view" id="main-view"></main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="底部導覽列">
+      <button type="button" class="bnav-btn active" data-nav="home"><span class="bnav-icon">🏠</span><span>首頁</span></button>
+      <button type="button" class="bnav-btn" data-nav="interview"><span class="bnav-icon">🎙️</span><span>面試</span></button>
+      <button type="button" class="bnav-btn" data-nav="story"><span class="bnav-icon">🎨</span><span>看圖</span></button>
+      <button type="button" class="bnav-btn" data-nav="subjects"><span class="bnav-icon">📚</span><span>五科</span></button>
+      <button type="button" class="bnav-btn" data-nav="report"><span class="bnav-icon">📊</span><span>報告</span></button>
+    </nav>
+  </div>
+
+  <!-- Native Modal Dialog: Leader Reward Shop -->
+  <dialog id="shop-dialog" closedby="any" aria-labelledby="shop-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="shop-dialog-title">🏆 領袖獎勵小屋</h1>
+        <form method="dialog"><button type="submit" class="icon-btn" aria-label="關閉">✕</button></form>
+      </div>
+      <div id="shop-dialog-body"></div>
+      <form method="dialog" style="display:flex; justify-content:flex-end;">
+        <button type="submit" class="btn-soft" autofocus>關閉小屋</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Parent Settings -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="settings-dialog-title">⚙️ 家長與語音設定</h1>
+        <form method="dialog"><button type="submit" class="icon-btn" aria-label="關閉">✕</button></form>
+      </div>
+      <form id="settings-form" method="dialog" style="display:flex; flex-direction:column; gap:12px;">
+        <label style="display:flex; flex-direction:column; gap:5px; font-weight:800; font-size:0.88rem;">
+          小朋友暱稱
+          <input id="input-child-name" type="text" maxlength="16" style="padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:12px;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:5px; font-weight:800; font-size:0.88rem;">
+          目標班級
+          <select id="input-child-grade" style="padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:12px; background:#fff;">
+            <option value="K2 預備班">K2 預備班</option>
+            <option value="K3 升小一">K3 升小一</option>
+            <option value="小一銜接">小一銜接</option>
+          </select>
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:0.88rem; cursor:pointer; padding:8px 10px; background:#f8fafc; border-radius:12px;">
+          <input id="input-speech-slow" type="checkbox" style="width:18px; height:18px; accent-color:#0284c7;" />
+          <span>語音朗讀較慢語速（適合 4–6 歲小朋友聽讀）</span>
+        </label>
+
+        <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+          <div style="font-weight:900; font-size:0.9rem; color:#0369a1;">🔄 iPhone ↔ iPad 進度同步碼</div>
+          <div style="font-size:0.8rem; color:var(--ink-muted);">喺 iPad 複製同步碼（或 AirDrop／WhatsApp 傳給另一部機），再貼上還原即可同步全部星星、學習幣同報告！</div>
+          <div class="flex-row">
+            <button type="button" class="btn-soft" id="btn-copy-sync" style="flex:1; font-size:0.84rem;">📋 複製本機同步碼</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input id="input-sync-code" type="text" placeholder="貼上另一部裝置嘅同步碼…" style="flex:1; min-width:0; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:12px; font-size:0.84rem;" />
+            <button type="button" class="btn-ocean" id="btn-import-sync" style="min-height:38px; padding:6px 14px; font-size:0.84rem;">還原</button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-soft" id="btn-reset-progress" style="color:#dc2626; border-color:#fecaca;">重設學習進度</button>
+          <div class="flex-row">
+            <button type="submit" value="cancel" class="btn-soft">取消</button>
+            <button type="submit" value="save" class="btn-ocean" autofocus>儲存設定</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Confirm Reset -->
+  <dialog id="confirm-reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="reset-title">確定要重設全部進度？</h1>
+      </div>
+      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted);">這將會清除小朋友已完成的關卡、學習幣與家長進度紀錄，無法復原。</p>
+      <form method="dialog" style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="submit" value="cancel" class="btn-soft" autofocus>保留進度</button>
+        <button type="submit" value="confirm-reset" class="btn-coral" style="background:#dc2626; box-shadow:none;">確定重設</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./spot-diff.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "小領袖 · 香港直資私小升小面試與五科練習",
+  "short_name": "小領袖",
+  "description": "專為香港直資及私小升小一設計的可愛互動練習 App：12 間熱門名校 AI 模擬面試、看圖講故事、找不同、中英數普常五科易中高題庫與家長進度報告。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dff3ff",
+  "theme_color": "#dff3ff",
+  "lang": "zh-Hant-HK",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
