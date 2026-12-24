@@ -1,4 +1,4 @@
-const CACHE_NAME = 'little-leader-v2';
+const CACHE_NAME = 'little-leader-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,8 @@ const ASSETS = [
   './spot-diff.js',
   './data.js',
   './app.js',
+  './privacy.html',
+  './support.html',
   './manifest.webmanifest',
   './assets/icon-180.png',
   './assets/icon-192.png',

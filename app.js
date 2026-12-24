@@ -519,7 +519,7 @@
       ${renderDifficultyBar(true)}
 
       <div class="section-head">
-        <h2 class="section-title">🏫 ${isEn ? '12 Top HK DSS & Private Schools' : '12 間熱門直資・私小一鍵模擬'}</h2>
+        <h2 class="section-title">🏫 ${isEn ? '12 HK P1 Interview Style Tracks' : '12 大升小面試風格・一鍵專訓'}</h2>
         <button type="button" class="btn-soft" data-goto="interview" style="min-height:34px; padding:5px 12px; font-size:0.84rem;">分類瀏覽 →</button>
       </div>
 
@@ -543,11 +543,11 @@
           <img class="banner-thumb" src="${window.APP_ASSETS.lion_mascot}" alt="模擬面試" />
           <div class="banner-content">
             <div class="banner-tags">
-              <span class="banner-tag">12 大直資私小</span>
+              <span class="banner-tag">12 大面試風格</span>
               <span class="banner-tag">粵 / 普 / EN</span>
             </div>
             <h3 class="banner-title">${isEn ? 'AI Mock Interview' : '模擬面試'}</h3>
-            <p class="banner-desc">${isEn ? 'DBSPD, DGJS, SPCCPS, GHS, Ying Wa, HKUGAPS, CPS & more!' : '男拔・女拔・聖保羅男女・德望・英華・港同等 12 校模擬'}</p>
+            <p class="banner-desc">${isEn ? '12 HK DSS & Private interview styles with instant AI feedback!' : '涵蓋 12 大直資／私小熱門面試風格專訓與即時評分'}</p>
           </div>
           <span class="banner-arrow" aria-hidden="true">→</span>
         </button>
@@ -932,8 +932,8 @@
         <div class="sub-header-left">
           <button type="button" class="back-btn" data-goto="home" aria-label="返回首頁">←</button>
           <div>
-            <h1 class="page-title">🎙️ ${isEn ? 'AI Mock Interview · 12 Top Schools' : 'AI 模擬面試 · 直資私小名校專區'}</h1>
-            <p class="page-sub">${isEn ? 'Practice 12 popular HK DSS & Private primary school styles with voice Q&A!' : '涵蓋 8 間熱門直資 ＋ 4 間頂尖私小模擬風格，由小領袖考官語音發問與即時評分'}</p>
+            <h1 class="page-title">🎙️ ${isEn ? 'AI Mock Interview · 12 Top Schools' : 'AI 模擬面試 · 12 大升小風格專區'}</h1>
+            <p class="page-sub">${isEn ? 'Practice 12 popular HK DSS & Private primary school styles with voice Q&A!' : '涵蓋 8 大熱門直資風格 ＋ 4 大熱門私小風格，由小獅子考官語音發問與即時評分'}</p>
           </div>
         </div>
       </div>
@@ -941,9 +941,9 @@
       ${renderDifficultyBar(true)}
 
       <div class="filter-row" role="tablist" aria-label="面試分類">
-        <button type="button" class="pill-btn ${ui.interviewCategory === 'schools' ? 'active' : ''}" data-interview-cat="schools">🏫 全部名校 (${dssCount + privCount})</button>
-        <button type="button" class="pill-btn ${ui.interviewCategory === 'dss' ? 'active' : ''}" data-interview-cat="dss">📘 熱門直資 (${dssCount})</button>
-        <button type="button" class="pill-btn ${ui.interviewCategory === 'private' ? 'active' : ''}" data-interview-cat="private">🎀 熱門私小 (${privCount})</button>
+        <button type="button" class="pill-btn ${ui.interviewCategory === 'schools' ? 'active' : ''}" data-interview-cat="schools">🏫 全部風格 (${dssCount + privCount})</button>
+        <button type="button" class="pill-btn ${ui.interviewCategory === 'dss' ? 'active' : ''}" data-interview-cat="dss">📘 直資風格 (${dssCount})</button>
+        <button type="button" class="pill-btn ${ui.interviewCategory === 'private' ? 'active' : ''}" data-interview-cat="private">🎀 私小風格 (${privCount})</button>
         <button type="button" class="pill-btn ${ui.interviewCategory === 'general' ? 'active' : ''}" data-interview-cat="general">✨ 通用題型 (${genCount})</button>
         <button type="button" class="pill-btn ${ui.interviewCategory === 'all' ? 'active' : ''}" data-interview-cat="all">📚 全部 (${dssCount + privCount + genCount})</button>
       </div>
@@ -976,7 +976,7 @@
           <li><strong>完整句子加原因</strong>：唔好淨係答「係／唔係」，嘗試用「因為……所以我會……」補充想法。</li>
           <li><strong>自然真誠最搶分</strong>：直資及私小校長特別欣賞有好奇心、唔背標準答案、識得主動思考嘅小朋友！</li>
         </ul>
-        <p style="margin:10px 0 0; font-size:0.82rem; color:var(--ink-light);">*以上直資及私小模式均為參考公開面試特色設計之模擬練習題型，並非各校官方試題。</p>
+        <p style="margin:10px 0 0; font-size:0.82rem; color:var(--ink-light);">*本應用程式為獨立升小口語與思維練習工具，所有模擬風格均為通用教學設計，與任何學校無關聯。</p>
       </div>
     `;
   }
@@ -1394,6 +1394,23 @@
       });
     });
     if (!dlg.open) dlg.showModal();
+  }
+
+  let pgExpectedAnswer = 56;
+  let pgOnSuccess = null;
+
+  function openParentalGate(onPass) {
+    const a = 6 + Math.floor(Math.random() * 4); // 6..9
+    const b = 4 + Math.floor(Math.random() * 6); // 4..9
+    pgExpectedAnswer = a * b;
+    pgOnSuccess = onPass;
+    const qEl = document.getElementById('pg-question');
+    const inp = document.getElementById('pg-answer-input');
+    const err = document.getElementById('pg-error');
+    if (qEl) qEl.textContent = `${a} × ${b} ＝ ？`;
+    if (inp) inp.value = '';
+    if (err) err.textContent = '';
+    document.getElementById('parental-gate-dialog')?.showModal();
   }
 
   function openSettingsDialog() {
@@ -1893,15 +1910,33 @@
       });
     }
 
-    // Parent Settings trigger
+    // Parent Settings trigger (gated by Apple Kids Category Parental Gate)
     document.getElementById('btn-open-settings')?.addEventListener('click', () => {
       playSfx('click');
-      openSettingsDialog();
+      openParentalGate(() => openSettingsDialog());
     });
   }
 
   /* ---------------- Global Shell Events & Dialog Fallback ---------------- */
   function initGlobalEvents() {
+    const verifyPg = () => {
+      const inp = document.getElementById('pg-answer-input');
+      const err = document.getElementById('pg-error');
+      const val = Number(inp ? inp.value.trim() : '');
+      if (val === pgExpectedAnswer) {
+        playSfx('correct');
+        document.getElementById('parental-gate-dialog')?.close();
+        if (typeof pgOnSuccess === 'function') pgOnSuccess();
+      } else {
+        playSfx('wrong');
+        if (err) err.textContent = '答案唔正確，請由大人重新計算一次！';
+        if (inp) { inp.value = ''; inp.focus(); }
+      }
+    };
+    document.getElementById('btn-pg-verify')?.addEventListener('click', verifyPg);
+    document.getElementById('pg-answer-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); verifyPg(); }
+    });
     document.querySelectorAll('[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => {
         playSfx('click');

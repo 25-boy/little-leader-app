@@ -122,6 +122,11 @@
           </div>
         </div>
 
+        <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; padding:4px 2px;">
+          <a href="./privacy.html" style="color:#0284c7; font-weight:800;">🛡️ 私隱政策（不收集兒童資料）</a>
+          <a href="./support.html" style="color:#0284c7; font-weight:800;">💬 技術支援與常見問題</a>
+        </div>
+
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px;">
           <button type="button" class="btn-soft" id="btn-reset-progress" style="color:#dc2626; border-color:#fecaca;">重設學習進度</button>
           <div class="flex-row">
@@ -130,6 +135,24 @@
           </div>
         </div>
       </form>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Apple Kids Category Parental Gate -->
+  <dialog id="parental-gate-dialog" closedby="any" aria-labelledby="pg-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="pg-title">🔒 家長驗證（Parental Gate）</h1>
+        <form method="dialog"><button type="submit" class="icon-btn" aria-label="關閉">✕</button></form>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.92rem; color:var(--ink-muted);">為保護小朋友安全，請由爸爸媽媽回答以下簡單算術題以進入家長設定：</p>
+      <div id="pg-question" style="font-size:1.45rem; font-weight:900; text-align:center; padding:14px; border-radius:16px; background:#f0f9ff; color:#0c4a6e; margin-bottom:14px;">7 × 8 ＝ ？</div>
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+        <label for="pg-answer-input" class="sr-only">輸入答案</label>
+        <input id="pg-answer-input" type="number" inputmode="numeric" placeholder="輸入數字答案…" style="flex:1; padding:12px 14px; border:2px solid #cbd5e1; border-radius:14px; font-size:1.1rem; font-weight:800;" />
+        <button type="button" class="btn-ocean" id="btn-pg-verify">確認進入</button>
+      </div>
+      <div id="pg-error" style="min-height:22px; font-size:0.86rem; font-weight:800; color:#dc2626;"></div>
     </div>
   </dialog>
 
