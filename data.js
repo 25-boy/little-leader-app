@@ -1,6 +1,6 @@
 /* 小領袖 — 香港直資私小升小題庫與故事資料 */
 window.APP_ASSETS = {
-  penguin_mascot: './assets/penguin_mascot.webp',
+  lion_mascot: './assets/lion_mascot.webp',
   story_birthday: './assets/story_birthday.webp',
   story_library: './assets/story_library.webp',
   story_supermarket: './assets/story_supermarket.webp',
@@ -1311,7 +1311,7 @@ window.SUBJECTS = [
 ];
 
 window.PENGUIN_SHOP = [
-  { id: 'grad', emoji: '🎓', nameZh: '博士小方帽', cost: 0, desc: '預設入學小博士造型' },
+  { id: 'grad', emoji: '🎓', nameZh: '博士小方帽', cost: 0, desc: '小獅子船長揚帆啟航' },
   { id: 'crown', emoji: '👑', nameZh: '面試小皇冠', cost: 10, desc: '閃亮亮自信小王者' },
   { id: 'rocket', emoji: '🚀', nameZh: '太空探索徽章', cost: 15, desc: '數理思維小天才專屬' },
   { id: 'rainbow', emoji: '🌈', nameZh: '彩虹故事星', cost: 15, desc: '看圖講故事滿分之星' },

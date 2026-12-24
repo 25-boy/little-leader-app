@@ -1,4 +1,4 @@
-# 🐧 小領袖（Little Leader）— 香港直資／私小升小面試與五科練習 App
+# 🦁⛵ 小領袖（Little Leader）— 香港直資／私小升小面試與五科練習 App
 
 專為香港 K2–K3 升小一小朋友設計的可愛大字互動網頁版 App（支援 iPhone / iPad PWA 主畫面安裝）。
 

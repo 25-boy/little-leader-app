@@ -483,13 +483,13 @@
         <div class="hero-top">
           <div class="hero-greeting">
             <div class="hero-penguin-wrap">
-              <img class="hero-penguin" src="${window.APP_ASSETS.penguin_mascot}" alt="小領袖吉祥物" />
+              <img class="hero-penguin" src="${window.APP_ASSETS.lion_mascot}" alt="小領袖吉祥物" />
               <span class="equipped-badge" title="已配戴徽章">${getEquippedBadgeEmoji()}</span>
             </div>
             <div>
               <h1 class="hero-title">${isEn ? `Hello, ${escapeHtml(state.childName)}!` : `哈囉，${escapeHtml(state.childName)}！`}</h1>
               <p class="hero-sub">${isEn ? 'HK DSS & Private P1 Interview + 5-Subject Trainer' : '直資私小面試 ＋ 中英數普常，一個 App 搞掂'}</p>
-              <div class="hero-bubble">🎈 ${isEn ? 'Let’s practice for 10 fun minutes today!' : '今日一齊開心練面試、儲星星啦！'}</div>
+              <div class="hero-bubble">🎈 ${isEn ? 'Let’s practice for 10 fun minutes today!' : '⛵ 小獅子船長陪你揚帆練面試、儲星星！'}</div>
             </div>
           </div>
           <button type="button" class="btn-soft" data-open-shop>
@@ -540,7 +540,7 @@
 
       <div class="feature-banners">
         <button type="button" class="banner-card interview" data-goto="interview">
-          <img class="banner-thumb" src="${window.APP_ASSETS.penguin_mascot}" alt="模擬面試" />
+          <img class="banner-thumb" src="${window.APP_ASSETS.lion_mascot}" alt="模擬面試" />
           <div class="banner-content">
             <div class="banner-tags">
               <span class="banner-tag">12 大直資私小</span>
@@ -1014,9 +1014,9 @@
 
       <div class="examiner-stage">
         <div class="examiner-row">
-          <img id="examiner-avatar" class="examiner-avatar ${ui.interviewSpeaking ? 'speaking' : ''}" src="${window.APP_ASSETS.penguin_mascot}" alt="小領袖考官" />
+          <img id="examiner-avatar" class="examiner-avatar ${ui.interviewSpeaking ? 'speaking' : ''}" src="${window.APP_ASSETS.lion_mascot}" alt="小領袖考官" />
           <div class="speech-bubble">
-            <div style="font-size:0.84rem; font-weight:900; color:#6366f1; margin-bottom:5px;">🐧 小領袖考官提問：</div>
+            <div style="font-size:0.84rem; font-weight:900; color:#6366f1; margin-bottom:5px;">🦁 小獅子考官提問：</div>
             <p class="question-zh">${escapeHtml(q.qZh)}</p>
             <p class="question-sub">${escapeHtml(q.qEn)}</p>
           </div>
@@ -1065,7 +1065,7 @@
             </div>
 
             <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:14px; padding:11px 13px; margin-top:10px;">
-              <div style="font-size:0.78rem; font-weight:900; color:#4338ca;">🐧 考官延伸追問（家長可與小朋友即場口頭對答）：</div>
+              <div style="font-size:0.78rem; font-weight:900; color:#4338ca;">🦁 考官延伸追問（家長可與小朋友即場口頭對答）：</div>
               <div style="font-size:0.9rem; font-weight:800; color:#1e1b4b; margin-top:3px;">「${escapeHtml(q.followUpZh)}」</div>
             </div>
 
@@ -1147,7 +1147,7 @@
       const nextDiff = state.difficulty === 'easy' ? 'medium' : state.difficulty === 'medium' ? 'hard' : null;
       return `
         <div class="quiz-card" style="text-align:center; padding:28px 20px;">
-          <img src="${window.APP_ASSETS.penguin_mascot}" alt="小領袖祝賀" style="width:110px; height:110px; border-radius:50%; margin:0 auto 12px; border:4px solid #bae6fd;" />
+          <img src="${window.APP_ASSETS.lion_mascot}" alt="小領袖祝賀" style="width:110px; height:110px; border-radius:50%; margin:0 auto 12px; border:4px solid #bae6fd;" />
           <div style="margin-bottom:6px;"><span class="diff-badge ${diffMeta.id}">${diffMeta.icon} ${diffMeta.fullZh}</span></div>
           <div style="font-size:1.6rem; margin-bottom:6px;">${'⭐'.repeat(earnedStars)}</div>
           <h1 class="page-title">${sub.nameZh}（${diffMeta.labelZh}難度）完成！</h1>

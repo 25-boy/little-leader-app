@@ -1,4 +1,4 @@
-const CACHE_NAME = 'little-leader-v1';
+const CACHE_NAME = 'little-leader-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const ASSETS = [
   './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/penguin_mascot.webp',
+  './assets/lion_mascot.webp',
   './assets/story_birthday.webp',
   './assets/story_library.webp',
   './assets/story_supermarket.webp',
