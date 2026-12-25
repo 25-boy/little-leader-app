@@ -21,6 +21,9 @@ workflows:
         script: npm run sync:ios
       - name: Install CocoaPods
         script: cd ios/App && pod install
+      - name: Raise iOS deployment target
+        script: |
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 13.0/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj ios/App/Pods/Pods.xcodeproj/project.pbxproj
       - name: Set up code signing
         script: xcode-project use-profiles
       - name: Build IPA
